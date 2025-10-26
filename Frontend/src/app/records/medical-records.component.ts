@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { MedicalRecordService } from '../services/medical-record.service';
-import { MedicalRecord } from '../models/medical-record.model';
+import { MedicalRecordService } from '../core/services/medical-record.service';
+import { MedicalRecord } from '../core/models/medical-record.model';
 
 @Component({
   selector: 'app-medical-records',
   templateUrl: './medical-records.component.html',
-  styleUrls: ['./medical-records.component.scss']
+  styleUrls: ['./medical-records.component.css']
 })
 export class MedicalRecordsComponent implements OnInit {
   records: MedicalRecord[] = [];

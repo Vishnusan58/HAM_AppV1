@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { BillingService } from '../services/billing.service';
-import { Bill } from '../models/bill.model';
+import { BillingService } from '../core/services/bill.service';
+import { Bill } from '../core/models/bill.model';
 
 @Component({
   selector: 'app-view-bills',
   templateUrl: './view-bills.component.html',
-  styleUrls: ['./view-bills.component.scss']
+  styleUrls: ['./view-bills.component.css']
 })
 export class ViewBillsComponent implements OnInit {
   bills: Bill[] = [];

@@ -3,12 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Appointment } from '../models/appointment.model';
+import { AppointmentBookingRequest } from '../models/appointment-booking-request.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AppointmentService {
-  private baseUrl = 'http://localhost:8080/api/appointments';
+  private baseUrl = 'http://localhost:3232/appointments';
 
   constructor(private http: HttpClient) {}
 
@@ -22,8 +23,8 @@ export class AppointmentService {
       .pipe(catchError(this.handleError));
   }
 
-  bookAppointment(appointment: Appointment): Observable<Appointment> {
-    return this.http.post<Appointment>(this.baseUrl, appointment)
+  bookAppointment(request: AppointmentBookingRequest): Observable<Appointment> {
+    return this.http.post<Appointment>(`${this.baseUrl}/book`, request)
       .pipe(catchError(this.handleError));
   }
 

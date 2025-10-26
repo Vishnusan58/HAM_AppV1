@@ -6,24 +6,31 @@
   </div>
 
   <h3>Upcoming Appointments</h3>
-  <table *ngIf="appointments.length > 0" class="appointments-table">
+  <p *ngIf="loading">Loading appointments...</p>
+  <p *ngIf="!loading && errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table *ngIf="!loading && filteredAppointments.length > 0" class="appointments-table">
     <thead>
       <tr>
         <th>Doctor</th>
         <th>Specialization</th>
-        <th>Date & Time</th>
+        <th>Date</th>
+        <th>Slot</th>
         <th>Status</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let appt of appointments">
+      <tr *ngFor="let appt of filteredAppointments">
         <td>{{ appt.doctorName }}</td>
         <td>{{ appt.specialization }}</td>
-        <td>{{ appt.datetime | date:'short' }}</td>
+        <td>{{ appt.appointmentDate | date:'mediumDate' }}</td>
+        <td>{{ slotTimeFor(appt.slotId) }}</td>
         <td>{{ appt.status }}</td>
       </tr>
     </tbody>
   </table>
 
-  <p *ngIf="appointments.length === 0" class="no-appointments">No appointments booked yet.</p>
+  <p *ngIf="!loading && !errorMessage && filteredAppointments.length === 0" class="no-appointments">
+    No appointments booked yet.
+  </p>
 </div>
