@@ -1,0 +1,29 @@
+<div class="card">
+  <h2>Patient Dashboard</h2>
+
+  <div class="links">
+    <p><a routerLink="/patient/book">Book an Appointment</a></p>
+  </div>
+
+  <h3>Upcoming Appointments</h3>
+  <table *ngIf="appointments.length > 0" class="appointments-table">
+    <thead>
+      <tr>
+        <th>Doctor</th>
+        <th>Specialization</th>
+        <th>Date & Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appt of appointments">
+        <td>{{ appt.doctorName }}</td>
+        <td>{{ appt.specialization }}</td>
+        <td>{{ appt.datetime | date:'short' }}</td>
+        <td>{{ appt.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="appointments.length === 0" class="no-appointments">No appointments booked yet.</p>
+</div>

@@ -1,0 +1,36 @@
+.dashboard-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  background-color: #f5f6fa;
+  min-height: 80vh;
+}
+
+.dashboard-card {
+  background-color: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 600px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+h3 {
+  margin-top: 20px;
+  color: #007bff;
+}
+
+p {
+  color: #555;
+  line-height: 1.5;
+}
+
+.section {
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}

@@ -1,0 +1,77 @@
+.card {
+  width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h2, h3 {
+  text-align: center;
+  color: #333;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.add-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.add-form button {
+  padding: 12px;
+  background-color: #28a745;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-form button:hover {
+  background-color: #218838;
+}
+
+.doctors-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.doctors-table th, .doctors-table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.doctors-table th {
+  background-color: #f0f0f0;
+  font-weight: 600;
+}
+
+.doctors-table button {
+  padding: 6px 12px;
+  background-color: #dc3545;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.doctors-table button:hover {
+  background-color: #c82333;
+}
+
+.no-doctors {
+  text-align: center;
+  font-style: italic;
+  color: #777;
+}

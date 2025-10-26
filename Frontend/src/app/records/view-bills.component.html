@@ -1,0 +1,25 @@
+<div *ngIf="loading">Loading bills...</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<table *ngIf="!loading && bills.length">
+  <thead>
+    <tr>
+      <th>Bill ID</th>
+      <th>Patient Name</th>
+      <th>Amount</th>
+      <th>Date</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let bill of bills">
+      <td>{{ bill.id }}</td>
+      <td>{{ bill.patientName }}</td>
+      <td>{{ bill.amount }}</td>
+      <td>{{ bill.date | date }}</td>
+      <td>{{ bill.status }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !bills.length">No bills found.</div>

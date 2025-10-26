@@ -1,0 +1,62 @@
+<div class="card">
+  <h3>Book Appointment</h3>
+  <form (ngSubmit)="book()" #appointmentForm="ngForm">
+
+    <fieldset>
+      <legend>Patient Details</legend>
+      <div class="form-group">
+        <label for="patientName">Name</label>
+        <input id="patientName" type="text" [(ngModel)]="form.patientName" name="patientName" required />
+      </div>
+
+      <div class="form-group">
+        <label for="patientAge">Age</label>
+        <input id="patientAge" type="number" min="1" [(ngModel)]="form.patientAge" name="patientAge" required />
+      </div>
+
+      <div class="form-group">
+        <label for="patientGender">Gender</label>
+        <select id="patientGender" [(ngModel)]="form.patientGender" name="patientGender" required>
+          <option value="MALE">Male</option>
+          <option value="FEMALE">Female</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="patientPhone">Phone</label>
+        <input id="patientPhone" type="tel" [(ngModel)]="form.patientPhone" name="patientPhone" required />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Appointment Details</legend>
+      <div class="form-group">
+        <label for="doctor">Doctor</label>
+        <select id="doctor" [(ngModel)]="selectedDoctorId" name="doctor" required (ngModelChange)="onDoctorChange($event)">
+          <option value="" disabled>Select a doctor</option>
+          <option *ngFor="let d of doctors" [value]="d.doctorId">
+            {{ d.name || d.doctorName }}
+            <span *ngIf="d.specialization"> - {{ d.specialization }}</span>
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="appointmentDate">Appointment Date</label>
+        <input id="appointmentDate" type="date" [(ngModel)]="form.appointmentDate" name="appointmentDate" (ngModelChange)="refreshAvailableSlots()" required />
+      </div>
+
+      <div class="form-group">
+        <label for="slot">Slot Time</label>
+        <select id="slot" [(ngModel)]="selectedSlotId" name="slot">
+          <option value="" disabled>Select a slot</option>
+          <option *ngFor="let s of availableSlots" [value]="s.slotId">{{ s.slotTime }}</option>
+        </select>
+        <small *ngIf="availableSlots.length === 0" class="hint">No slots available for this day and specialization.</small>
+      </div>
+    </fieldset>
+
+    <button type="submit" [disabled]="!appointmentForm.form.valid || !selectedSlotId">Book</button>
+  </form>
+</div>

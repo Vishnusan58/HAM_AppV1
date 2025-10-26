@@ -1,0 +1,80 @@
+<div class="dashboard-wrapper">
+  <div class="dashboard-card">
+    <h2>Doctor Dashboard</h2>
+    <p>Welcome! Here you will see upcoming appointments and the ability to manage patient medical records.</p>
+
+    <div class="section">
+      <h3>Upcoming Appointments</h3>
+      <div *ngIf="upcomingAppointments?.length; else noAppts">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Specialization</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of upcomingAppointments">
+                <td>{{ a.appointmentId }}</td>
+                <td>{{ a.patientName }}</td>
+                <td>{{ a.specialization }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.time }}</td>
+                <td>
+                  <span class="badge" [class.badge-success]="a.status === 'BOOKED'" [class.badge-cancelled]="a.status === 'CANCELLED'" [class.badge-muted]="a.status === 'CLOSED'">{{ a.status }}</span>
+                </td>
+                <td>
+                  <button *ngIf="a.status === 'BOOKED'" class="btn-cancel" (click)="cancelAppointment(a.appointmentId)">Cancel</button>
+                  <span *ngIf="a.status !== 'BOOKED'" class="no-action">—</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <ng-template #noAppts>
+        <p>No upcoming appointments (demo).</p>
+      </ng-template>
+    </div>
+
+    <div class="section">
+      <h3>Add Medical Records</h3>
+      <form (ngSubmit)="addMedicalRecord()" #recForm="ngForm" class="record-form">
+        <div class="form-row">
+          <label for="appt">Appointment</label>
+          <select id="appt" name="appointmentId" [(ngModel)]="recordForm.appointmentId" required>
+            <option [ngValue]="null" disabled>Select appointment</option>
+            <option *ngFor="let a of upcomingAppointments" [ngValue]="a.appointmentId">
+              {{ a.appointmentId }} — {{ a.patientName }} — {{ a.date }} ({{ a.time }})
+            </option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="diag">Diagnosis Details</label>
+          <textarea id="diag" name="diagnosisDetails" rows="4" [(ngModel)]="recordForm.diagnosisDetails" placeholder="Enter diagnosis/notes" required></textarea>
+        </div>
+
+        <button type="submit" [disabled]="!recForm.form.valid">Save Record (demo)</button>
+      </form>
+
+      <div class="records-list" *ngIf="medicalRecords.length">
+        <h4>Recent Records</h4>
+        <ul>
+          <li *ngFor="let r of medicalRecords">
+            <strong>#{{ r.recordId }}</strong> — {{ r.patientName }} (Appt {{ r.appointmentId }})
+            <br />
+            <small>{{ r.timestamp }}</small>
+            <div class="diag">{{ r.diagnosisDetails }}</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

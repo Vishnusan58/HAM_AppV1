@@ -1,0 +1,25 @@
+<div *ngIf="loading">Loading appointments...</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<table *ngIf="!loading && appointments.length">
+  <thead>
+    <tr>
+      <th>Appointment ID</th>
+      <th>Patient</th>
+      <th>Doctor</th>
+      <th>Date</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let app of appointments">
+      <td>{{ app.id }}</td>
+      <td>{{ app.patientName }}</td>
+      <td>{{ app.doctorName }}</td>
+      <td>{{ app.date | date:'short' }}</td>
+      <td>{{ app.status }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && !appointments.length">No appointments found.</div>

@@ -1,0 +1,80 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterModule, Routes } from '@angular/router';
+
+// Standalone components
+import { AppComponent } from './app.component';
+import { LoginComponent } from './auth/login.component';
+import { RegisterComponent } from './auth/register.component';
+
+// Admin components
+import { AdminDashboardComponent } from './admin/admin-dashboard.component';
+import { ManageDoctorsComponent } from './admin/manage-doctors.component';
+
+// Doctor components
+import { DoctorDashboardComponent } from './doctor/doctor-dashboard.component';
+
+// Patient components
+import { PatientDashboardComponent } from './patient/patient-dashboard.component';
+import { BookAppointmentComponent } from './patient/book-appointment.component';
+
+// Services
+import { ApiService } from './services/api.service';
+
+const routes: Routes = [
+  // Auth routes
+  { path: '', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+
+  // Admin routes
+  {
+    path: 'admin',
+    children: [
+      { path: '', component: AdminDashboardComponent },
+      { path: 'doctors', component: ManageDoctorsComponent }
+    ]
+  },
+
+  // Doctor route
+  { path: 'doctor', component: DoctorDashboardComponent },
+
+  // Patient routes
+  {
+    path: 'patient',
+    children: [
+      { path: '', component: PatientDashboardComponent },
+      { path: 'book', component: BookAppointmentComponent }
+    ]
+  },
+
+  // Fallback for unknown routes
+  { path: '**', redirectTo: '' }
+];
+
+@NgModule({
+  declarations: [
+    AppComponent,          // AppComponent must be declared
+    AdminDashboardComponent,
+    ManageDoctorsComponent,
+    DoctorDashboardComponent,
+    PatientDashboardComponent,
+    BookAppointmentComponent
+  ],
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterModule.forRoot(routes),
+
+    // Standalone components
+    LoginComponent,
+    RegisterComponent
+  ],
+  providers: [ApiService],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+

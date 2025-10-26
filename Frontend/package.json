@@ -1,0 +1,33 @@
+{
+  "name": "medical-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test",
+    "ng": "ng"
+  },
+  "dependencies": {
+    "@angular/animations": "20.3.7",
+    "@angular/common": "20.3.7",
+    "@angular/compiler": "20.3.7",
+    "@angular/core": "20.3.7",
+    "@angular/forms": "20.3.7",
+    "@angular/platform-browser": "20.3.7",
+    "@angular/platform-browser-dynamic": "20.3.7",
+    "@angular/router": "20.3.7",
+    "rxjs": "7.8.2",
+    "tslib": "^2.3.0",
+    "zone.js": "0.15.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^20.3.7",
+    "@angular/cli": "20.3.7",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "npm": ">=11.6.2"
+  }
+}
