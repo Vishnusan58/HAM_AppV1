@@ -1,0 +1,14 @@
+<div *ngIf="loading">Loading medical records...</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<div *ngIf="!loading && records.length">
+  <div *ngFor="let record of records" class="record-card">
+    <h3>{{ record.patientName }}</h3>
+    <p>Date: {{ record.date | date }}</p>
+    <p>Diagnosis: {{ record.diagnosis }}</p>
+    <p>Treatment: {{ record.treatment }}</p>
+    <hr>
+  </div>
+</div>
+
+<div *ngIf="!loading && !records.length">No medical records found.</div>
