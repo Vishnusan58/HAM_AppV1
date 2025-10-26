@@ -33,4 +33,55 @@
   <p *ngIf="!loading && !errorMessage && filteredAppointments.length === 0" class="no-appointments">
     No appointments booked yet.
   </p>
+
+  <!-- Medical Records Section -->
+  <div class="section">
+    <h3>Medical Records</h3>
+    <div *ngIf="medicalRecords.length > 0" class="records-container">
+      <div *ngFor="let record of medicalRecords" class="record-card">
+        <div class="record-header">
+          <strong>Record #{{ record.recordId }}</strong>
+          <span class="record-date">{{ record.diagnosisDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="record-body">
+          <p><strong>Doctor:</strong> {{ record.doctorName }}</p>
+          <p><strong>Diagnosis:</strong></p>
+          <p class="diagnosis-text">{{ record.diagnosisDetails }}</p>
+        </div>
+      </div>
+    </div>
+    <p *ngIf="medicalRecords.length === 0" class="no-data">No medical records found.</p>
+  </div>
+
+  <!-- Bills Section -->
+  <div class="section">
+    <h3>Billing Details</h3>
+    <table *ngIf="bills.length > 0" class="bills-table">
+      <thead>
+        <tr>
+          <th>Bill ID</th>
+          <th>Doctor</th>
+          <th>Specialization</th>
+          <th>Fee (₹)</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bill of bills">
+          <td>{{ bill.billId }}</td>
+          <td>{{ bill.doctorName }}</td>
+          <td>{{ bill.specialization }}</td>
+          <td>{{ bill.consultationFee | number:'1.2-2' }}</td>
+          <td>{{ bill.billDate | date:'mediumDate' }}</td>
+          <td>
+            <span class="status-badge" [class.status-paid]="bill.status === 'Paid'" [class.status-pending]="bill.status === 'Pending'">
+              {{ bill.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="bills.length === 0" class="no-data">No billing records found.</p>
+  </div>
 </div>
